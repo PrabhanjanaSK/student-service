@@ -1,0 +1,249 @@
+# Student Service – Local Development Guide
+
+The Student Service is a FastAPI-based microservice responsible for managing student records within the Student Enrollment System. It provides RESTful APIs for creating, retrieving, updating, and deleting student information.
+
+## Features
+
+- Create student records
+- Retrieve all students
+- Retrieve a student by ID
+- Update student information
+- Delete student records
+- Email uniqueness validation
+- SQLite-based persistence
+- FastAPI automatic API documentation
+
+---
+
+## Technology Stack
+
+- Python 3.11+
+- FastAPI
+- SQLite
+- Pydantic
+- Uvicorn
+
+---
+
+## Prerequisites
+
+Before running the service, ensure the following are installed:
+
+- Python 3.11 or later
+- Git
+
+---
+
+## Clone the Repository
+
+```bash
+git clone https://github.com/yourusername/student-service.git
+cd student-service
+```
+
+---
+
+## Create and Activate a Virtual Environment
+
+### Windows
+
+```bash
+python -m venv venv
+.\venv\Scripts\activate
+```
+
+### macOS / Linux
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
+
+---
+
+## Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+## Run the Application
+
+Start the FastAPI development server:
+
+```bash
+uvicorn main:app --reload --port 8000
+```
+
+The service will be available at:
+
+```text
+http://127.0.0.1:8000
+```
+
+---
+
+## API Documentation
+
+FastAPI automatically generates interactive API documentation.
+
+### Swagger UI
+
+```text
+http://127.0.0.1:8000/docs
+```
+
+### ReDoc
+
+```text
+http://127.0.0.1:8000/redoc
+```
+
+---
+
+## Database
+
+The service uses SQLite as its database engine.
+
+A database file named `students.db` is automatically created when the application starts.
+
+### Student Table
+
+| Column | Type    | Description          |
+| ------ | ------- | -------------------- |
+| id     | INTEGER | Primary Key          |
+| name   | TEXT    | Student Name         |
+| email  | TEXT    | Unique Student Email |
+
+---
+
+## API Endpoints
+
+### Create Student
+
+```http
+POST /v1/students
+```
+
+Request Body:
+
+```json
+{
+  "name": "John Doe",
+  "email": "john.doe@example.com"
+}
+```
+
+---
+
+### Get All Students
+
+```http
+GET /v1/students
+```
+
+---
+
+### Get Student by ID
+
+```http
+GET /v1/students/{student_id}
+```
+
+Example:
+
+```http
+GET /v1/students/1
+```
+
+---
+
+### Update Student
+
+```http
+PUT /v1/students/{student_id}
+```
+
+Request Body:
+
+```json
+{
+  "name": "John Smith",
+  "email": "john.smith@example.com"
+}
+```
+
+---
+
+### Delete Student
+
+```http
+DELETE /v1/students/{student_id}
+```
+
+---
+
+## Example Responses
+
+### Successful Student Creation
+
+```json
+{
+  "id": 1,
+  "name": "John Doe",
+  "email": "john.doe@example.com"
+}
+```
+
+### Email Already Registered
+
+```json
+{
+  "detail": "Email already registered"
+}
+```
+
+### Student Not Found
+
+```json
+{
+  "detail": "Student not found"
+}
+```
+
+---
+
+## Error Handling
+
+| Status Code | Description              |
+| ----------- | ------------------------ |
+| 400         | Email already registered |
+| 404         | Student not found        |
+
+---
+
+## Running with Docker
+
+Build the Docker image:
+
+```bash
+docker build -t student-service .
+```
+
+Run the container:
+
+```bash
+docker run -p 8000:8000 student-service
+```
+
+---
+
+## Notes
+
+- Student IDs are generated automatically using SQLite AUTOINCREMENT.
+- Email addresses must be unique across all student records.
+- Database initialization occurs automatically during application startup.
+- The service can operate independently or as part of a larger microservices architecture.
+- This service acts as the authoritative source for student information used by other services such as the Enrollment Service.
